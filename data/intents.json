@@ -1,0 +1,81 @@
+{
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": [
+        "hi",
+        "hello",
+        "hey",
+        "hii",
+        "helo",
+        "hello bot",
+        "hey bot",
+
+        "namaste",
+        "namaskar",
+        "ram ram",
+
+        "kaise ho",
+        "kya haal hai",
+        "kaisa hai",
+        "sab thik",
+        "kaisa chal raha hai",
+
+        "good morning",
+        "good evening",
+        "good afternoon",
+
+        "hello bhai",
+        "hi bro",
+        "hey yaar"
+      ],
+      "responses": [
+        "Hello! 😊 How can I help you?",
+        "Hi there! Bataiye main kya madad kar sakta hoon?",
+        "Namaste 🙏 Aapko kis cheez me madad chahiye?",
+        "Hey! 😊 Aaj main aapki kaise help kar sakta hoon?"
+      ]
+    },
+    {
+      "tag": "order_status",
+      "patterns": [
+        "where is my order",
+        "track my order",
+        "order status",
+        "my order is delayed",
+        "refund",
+        "mujhe refund chaiye"
+      ],
+      "responses": [
+        "Please share your order ID.",
+        "Sure, can you provide your order number?"
+      ]
+    },
+    {
+      "tag": "refund",
+      "patterns": [
+        "i want refund",
+        "return my order",
+        "refund request",
+        "money back"
+      ],
+      "responses": [
+        "Refund will be processed within 5–7 working days.",
+        "Your refund request has been registered."
+      ]
+    },
+    {
+      "tag": "contact",
+      "patterns": [
+        "contact support",
+        "customer care",
+        "help me",
+        "talk to agent"
+      ],
+      "responses": [
+        "You can contact support at support@example.com",
+        "Our support team will reach out to you shortly."
+      ]
+    }
+  ]
+}
