@@ -1,8 +1,5 @@
 streamlit
 scikit-learn
 numpy
-speechrecognition
-sounddevice
 scipy
-pyttsx3
 langdetect
