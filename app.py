@@ -1,18 +1,32 @@
+VOICE_SUPPORTED = True
+try:
+    import speech_recognition as sr
+    import sounddevice as sd
+    import scipy.io.wavfile as wav
+    import pyttsx3
+except Exception:
+    VOICE_SUPPORTED = False
+
 import streamlit as st
 import json
 import pickle
 import random
 import re
 import time
-
-# Voice & language
-import speech_recognition as sr
-import sounddevice as sd
-import scipy.io.wavfile as wav
 import numpy as np
 import tempfile
-import pyttsx3
+
 from langdetect import detect
+
+# ================= VOICE SAFE IMPORT =================
+VOICE_SUPPORTED = True
+try:
+    import speech_recognition as sr
+    import sounddevice as sd
+    import scipy.io.wavfile as wav
+    import pyttsx3
+except Exception:
+    VOICE_SUPPORTED = False
 
 # ================= TEXT PREPROCESS =================
 def clean_text(text):
@@ -28,6 +42,9 @@ with open("data/intents.json", "r", encoding="utf-8") as f:
 
 # ================= TEXT TO SPEECH =================
 def speak(text, lang="en"):
+    if not VOICE_SUPPORTED:
+        return
+
     engine = pyttsx3.init()
     engine.setProperty("rate", 135)
     engine.setProperty("volume", 1.0)
@@ -53,6 +70,9 @@ def detect_language(text):
 
 # ================= VOICE INPUT =================
 def get_voice_input():
+    if not VOICE_SUPPORTED:
+        return None
+
     fs = 44100
     duration = 5
     r = sr.Recognizer()
@@ -87,12 +107,16 @@ st.set_page_config(page_title="Voice AI Chatbot", page_icon="🤖")
 # ---------- SIDEBAR ----------
 st.sidebar.title("🤖 AI Chatbot Controls")
 
-voice_mode = st.sidebar.checkbox("🔊 Enable Voice Reply", value=True)
+if VOICE_SUPPORTED:
+    voice_mode = st.sidebar.checkbox("🔊 Enable Voice Reply", value=True)
 
-if st.sidebar.button("🎤 Speak"):
-    voice_text = get_voice_input()
-    if voice_text:
-        st.session_state.voice_input = voice_text
+    if st.sidebar.button("🎤 Speak"):
+        voice_text = get_voice_input()
+        if voice_text:
+            st.session_state.voice_input = voice_text
+else:
+    st.sidebar.info("🔇 Voice disabled on cloud deployment")
+    voice_mode = False
 
 if st.sidebar.button("🧹 Clear Chat"):
     st.session_state.messages = []
@@ -189,5 +213,6 @@ if user_input:
     with st.chat_message("assistant"):
         st.markdown(bot_response)
 
-    if voice_mode:
+    # 🔊 SAFE VOICE OUTPUT
+    if voice_mode and VOICE_SUPPORTED:
         speak(bot_response, user_lang)
